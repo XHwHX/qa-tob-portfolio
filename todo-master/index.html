@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+	<head>
+        <!-- Content Type Meta tag -->
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+        <!--Responsive Viewport Meta tag-->
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+        
+		<title>Todo list app</title>
+        
+		<!-- Roboto font embed -->
+		<link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700" rel="stylesheet">
+
+		<!-- Stylesheets -->
+		<link rel="stylesheet" type="text/css" href="resources/css/reset.min.css">
+		<link rel="stylesheet" type="text/css" href="resources/css/style.css">
+	</head>
+	<body>
+
+		<header>
+			<input type="text" placeholder="请输入你要添加的内容" id="item">
+			<button id="add">
+				<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"viewBox="0 0 16 16" style="enable-background:new 0 0 16 16;" xml:space="preserve"><g><path class="fill" d="M16,8c0,0.5-0.5,1-1,1H9v6c0,0.5-0.5,1-1,1s-1-0.5-1-1V9H1C0.5,9,0,8.5,0,8s0.5-1,1-1h6V1c0-0.5,0.5-1,1-1s1,0.5,1,1v6h6C15.5,7,16,7.5,16,8z"/></g></svg>
+			</button>
+		</header>
+
+		<div class="container">
+			<div class="filter-bar" id="filterBar">
+				<button type="button" data-filter="all" class="is-active">全部</button>
+				<button type="button" data-filter="todo">待办</button>
+				<button type="button" data-filter="completed">已完成</button>
+			</div>
+
+			<!-- Table module: header + tasks, scrollable inside -->
+			<div class="table-module">
+				<div class="table-head">
+					<span>序号</span>
+					<span>待办事项</span>
+					<span>操作</span>
+				</div>
+				<ul class="todo" id="todo"></ul>
+			</div>
+
+			<div class="bottom-bar">
+				<div class="stats" id="stats"></div>
+				<div class="pagination">
+					<button id="prevPage" type="button">上一页</button>
+					<span id="pageInfo"></span>
+					<button id="nextPage" type="button">下一页</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- 自定义提示弹窗 -->
+		<div class="modal-mask" id="modalMask" aria-hidden="true">
+			<div class="modal" role="dialog" aria-modal="true">
+				<div class="modal-title">提示</div>
+				<div class="modal-body" id="modalMessage"></div>
+				<div class="modal-footer">
+					<button id="modalCancel" type="button" class="btn-cancel">取消</button>
+					<button id="modalOk" type="button">确定</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- JavaScripts -->
+		<script src="resources/js/main.js"></script>
+	</body>
+</html>
